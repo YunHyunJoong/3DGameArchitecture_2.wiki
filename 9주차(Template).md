@@ -1,4 +1,4 @@
-#9주차(Template)
+# 9주차(Template)
 Template패턴을 활용해서 엔진의 뼈대를 구축하고 main문의 코드를 최대한 최소화
 
 ```c++
