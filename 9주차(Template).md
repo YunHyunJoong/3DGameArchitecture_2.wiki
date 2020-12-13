@@ -1,41 +1,39 @@
 # 9주차(Template)
 Template패턴을 활용해서 엔진의 뼈대를 구축하고 main문의 코드를 최대한 최소화
 
+## main.cpp
 ```c++
-main.cpp
+FileManager* filemgr = FileManager::instance();
+Time* time = new Time();
 
-    FileManager* filemgr = FileManager::instance();
-	Time* time = new Time();
+Renderer* renderer = Renderer::instance();
 
-	Renderer* renderer = Renderer::instance();
+NonRenderableObject* non_render_obj = new NonRenderableObject();
 
-	NonRenderableObject* non_render_obj = new NonRenderableObject();
+Human* human = new Human();
 
-	Human* human = new Human();
+renderer->init();
 
-	renderer->init();
+while (true)
+{
+	renderer->renderClear();
+	renderer->render();
 
-	while (true)
+	if (time->isRenderTiming())
 	{
-		renderer->renderClear();
-
-		renderer->render();
-
-		if (time->isRenderTiming())
-		{
-			renderer->update();
-		}
-
-		renderer->renderOff();
+		renderer->update();
 	}
 
-	human->shutDown();
-	renderer->shutDown();
+	renderer->renderOff();
+}
 
-	delete human;
-	delete non_render_obj;
+human->shutDown();
+renderer->shutDown();
 
-	return 0;
+delete human;
+delete non_render_obj;
+
+return 0;
 ```
 
 IInit.h, IIUdater.h, IRender.h, ICleanUp.h 를 사용해서 template을 적용할 함수들을 인터페이스로 처리함.
